@@ -1,0 +1,632 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Student Islamic Knowledge Survey | Questionnaire</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f4f7fc;
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      padding: 2rem 1rem;
+      color: #1e2a3a;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* main card */
+    .form-card {
+      background: white;
+      border-radius: 32px;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+
+    .header-bismillah {
+      background: #0b3b2f;
+      color: white;
+      padding: 1.5rem 2rem;
+      text-align: center;
+    }
+
+    .header-bismillah h2 {
+      font-weight: 500;
+      font-size: 1.4rem;
+      letter-spacing: 0.3px;
+    }
+
+    .header-bismillah p {
+      margin-top: 0.5rem;
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+
+    .note-levels {
+      background: #fef7e0;
+      border-left: 6px solid #e6b12e;
+      margin: 1.5rem 2rem 0 2rem;
+      padding: 1.2rem 1.5rem;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    }
+
+    .note-levels p:first-child {
+      font-weight: 700;
+      color: #a16600;
+      margin-bottom: 8px;
+    }
+
+    .book-level-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-top: 0.8rem;
+    }
+
+    .level-col {
+      flex: 1;
+      min-width: 170px;
+      background: #ffffffcc;
+      padding: 0.6rem 0.8rem;
+      border-radius: 18px;
+      backdrop-filter: blur(2px);
+    }
+
+    .level-col h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      border-bottom: 2px solid #e6b12e;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    .level-col ul {
+      padding-left: 1.2rem;
+      font-size: 0.85rem;
+      color: #2c3e2f;
+    }
+
+    .level-col li {
+      margin: 0.3rem 0;
+    }
+
+    .form-section {
+      padding: 1.8rem 2rem 2rem 2rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 1.2rem 0 1rem 0;
+      color: #0b3b2f;
+      border-left: 5px solid #2c9a7c;
+      padding-left: 1rem;
+    }
+
+    .section-title:first-of-type {
+      margin-top: 0;
+    }
+
+    .field-group {
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      flex-direction: column;
+    }
+
+    .row-2col {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+
+    .row-2col .field-group {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: #1e3a3a;
+      font-size: 0.9rem;
+    }
+
+    input, select, textarea {
+      padding: 0.7rem 1rem;
+      border: 1px solid #cfdfda;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      background: white;
+      transition: 0.2s;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #2c9a7c;
+      box-shadow: 0 0 0 3px rgba(44,154,124,0.2);
+    }
+
+    .radio-group, .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      align-items: center;
+      margin-top: 0.3rem;
+    }
+
+    .radio-group label, .checkbox-group label {
+      font-weight: normal;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+    }
+
+    hr {
+      margin: 1rem 0;
+      border: none;
+      height: 1px;
+      background: #e2e8f0;
+    }
+
+    .conditional-box {
+      background: #f9fafb;
+      padding: 1rem 1.2rem;
+      border-radius: 24px;
+      margin-top: 0.7rem;
+      transition: all 0.2s;
+    }
+
+    .inline-check-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-top: 0.5rem;
+    }
+
+    button {
+      background: #0b3b2f;
+      color: white;
+      border: none;
+      padding: 0.9rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 40px;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.2s;
+      margin-top: 1.5rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+
+    button:hover {
+      background: #1f6e58;
+      transform: translateY(-2px);
+    }
+
+    small {
+      color: #5a6e6a;
+      font-size: 0.75rem;
+      margin-top: 0.2rem;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.75rem;
+      margin-top: 1.8rem;
+      color: #5b7c6f;
+      border-top: 1px solid #dcebe5;
+      padding-top: 1.5rem;
+    }
+
+    @media (max-width: 640px) {
+      .form-section {
+        padding: 1.2rem;
+      }
+      .note-levels {
+        margin: 1rem 1rem 0 1rem;
+      }
+      .radio-group, .checkbox-group {
+        gap: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="form-card">
+    <div class="header-bismillah">
+      <h2>بسم الله الرحمن الرحيم</h2>
+      <p>Peace, mercy, and blessings of Allah be upon you</p>
+    </div>
+
+    <!-- NB: Book level guidance according to ability -->
+    <div class="note-levels">
+      <p>📖 <strong>Important guidance:</strong> We should not start studying the books listed above just by looking at their titles. Instead, choose them according to your ability or level.</p>
+      <div class="book-level-grid">
+        <div class="level-col">
+          <h4>📘 Beginner students</h4>
+          <ul>
+            <li>1. Kuz’ Aqeedah</li>
+            <li>2. Ad-Durus Al-Muhammah</li>
+            <li>3. Khulasatu Nurul Yaqeen</li>
+            <li>4. Usul Ath-Thalatha</li>
+            <li>5. Al-Arba'in An-Nawawiyyah</li>
+            <li>6. At Tajwid</li>
+          </ul>
+        </div>
+        <div class="level-col">
+          <h4>📙 Intermediate students</h4>
+          <ul>
+            <li>1. Aqidat At-Tahawiyyah</li>
+            <li>2. Riyad As-Salihin</li>
+            <li>3. Umdat Al-Ahkam</li>
+            <li>4. Al-Firqatu An-Najiyah</li>
+            <li>5. Bafadli (Al fiqhi)</li>
+          </ul>
+        </div>
+        <div class="level-col">
+          <h4>📚 Advanced students</h4>
+          <ul>
+            <li>1. At-Tafsir</li>
+            <li>2. As-Sarf, etc.</li>
+          </ul>
+        </div>
+      </div>
+      <small style="display: block; margin-top: 8px;">* Select Islamic studies according to your current grasp — start where you are comfortable.</small>
+    </div>
+
+    <form action="https://formspree.io/f/mzznydlw" method="POST" id="studentForm">
+      <!-- hidden formspree extras -->
+      <input type="hidden" name="_subject" value="📬 New Student Islamic Questionnaire Response">
+      <input type="hidden" name="_replyto" value="no-reply@survey.com">
+      
+      <!-- SECTION 1: PERSONAL INFORMATION -->
+      <div class="form-section">
+        <div class="section-title">📋 SECTION 1: PERSONAL INFORMATION</div>
+        <div class="row-2col">
+          <div class="field-group">
+            <label>Full Name *</label>
+            <input type="text" name="full_name" placeholder="e.g., Ahmad ibn Ali" required>
+          </div>
+          <div class="field-group">
+            <label>Age</label>
+            <input type="number" name="age" placeholder="Years">
+          </div>
+        </div>
+        <div class="row-2col">
+          <div class="field-group">
+            <label>Place of Origin</label>
+            <input type="text" name="place_origin" placeholder="Zone -town">
+          </div>
+          <div class="field-group">
+            <label>Department</label>
+            <input type="text" name="department" placeholder="e.g., Pharmacy, MLS ,...ETC">
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Academic Year</label>
+          <input type="text" name="academic_year" placeholder="e.g., 1st Year, 2nd Year, Pre-med">
+        </div>
+      </div>
+
+      <!-- SECTION 2: RELIGIOUS PRACTICE -->
+      <div class="form-section">
+        <div class="section-title">🕌 SECTION 2: RELIGIOUS PRACTICE</div>
+        <div class="field-group">
+          <label>1. Do you participate in congregational (jama'ah) prayers?</label>
+          <div class="radio-group" id="prayerYesNoGroup">
+            <label><input type="radio" name="congregational_prayers" value="Yes"> Yes</label>
+            <label><input type="radio" name="congregational_prayers" value="No"> No</label>
+          </div>
+          <!-- conditional: if YES show frequency, if NO show reason -->
+          <div id="prayerYesContainer" class="conditional-box" style="display: none;">
+            <label>How often?</label>
+            <div class="radio-group">
+              <label><input type="radio" name="prayer_frequency" value="All prayers"> All prayers</label>
+              <label><input type="radio" name="prayer_frequency" value="Sometimes"> Sometimes</label>
+            </div>
+          </div>
+          <div id="prayerNoContainer" class="conditional-box" style="display: none;">
+            <label>Reason (if not participating)</label>
+            <input type="text" name="prayer_no_reason" placeholder="e.g., schedule conflict, lack of mosque nearby" style="width:100%">
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: ISLAMIC EDUCATION BACKGROUND -->
+      <div class="form-section">
+        <div class="section-title">📖 SECTION 3: ISLAMIC EDUCATION BACKGROUND</div>
+        <div class="field-group">
+          <label>2. Have you previously studied Islamic education?</label>
+          <div class="radio-group" id="prevEduYesNo">
+            <label><input type="radio" name="previous_islamic_edu" value="Yes"> Yes</label>
+            <label><input type="radio" name="previous_islamic_edu" value="No"> No</label>
+          </div>
+          
+          <!-- If YES: level options (checkboxes) -->
+          <div id="prevEduYesContainer" class="conditional-box" style="display: none;">
+            <label>If YES, at what level? (select all that apply)</label>
+            <div class="checkbox-group" id="prevEduLevels">
+              <label><input type="checkbox" name="prev_edu_levels[]" value="Qur'an reading (Nazara)"> Qur'an reading (Nazara)</label>
+              <label><input type="checkbox" name="prev_edu_levels[]" value="Qur'an memorization (Hifz)"> Qur'an memorization (Hifz)</label>
+              <label><input type="checkbox" name="prev_edu_levels[]" value="Islamic books (Kitaab)"> Islamic books (Kitaab)</label>
+              <label><input type="checkbox" name="prev_edu_levels[]" value="Qur'an reading & books"> Qur'an reading & books</label>
+              <label><input type="checkbox" name="prev_edu_levels[]" value="Qur'an memorization & books"> Qur'an memorization & books</label>
+            </div>
+          </div>
+          <!-- If NO: reason -->
+          <div id="prevEduNoContainer" class="conditional-box" style="display: none;">
+            <label>If NO, what is the reason?</label>
+            <input type="text" name="prev_edu_no_reason" placeholder="e.g., no opportunity, family circumstances" style="width:100%">
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 4: CURRENT LEARNING -->
+      <div class="form-section">
+        <div class="section-title">📚 SECTION 4: CURRENT LEARNING</div>
+        <div class="field-group">
+          <label>3. Are you currently studying Islamic knowledge?</label>
+          <div class="radio-group" id="currentStudyYesNo">
+            <label><input type="radio" name="currently_studying" value="Yes"> Yes</label>
+            <label><input type="radio" name="currently_studying" value="No"> No</label>
+          </div>
+          
+          <!-- If YES: study methods -->
+          <div id="currentYesContainer" class="conditional-box" style="display: none;">
+            <label>How are you studying?</label>
+            <div class="checkbox-group">
+              <label><input type="checkbox" name="study_methods[]" value="Attending group lessons"> Attending group lessons</label>
+              <label><input type="checkbox" name="study_methods[]" value="Learning from friends"> Learning from friends</label>
+              <label><input type="checkbox" name="study_methods[]" value="Following online classes"> Following online classes</label>
+            </div>
+            <div class="field-group" style="margin-top: 0.5rem;">
+              <label>Other method (please specify)</label>
+              <input type="text" name="study_method_other" placeholder="e.g., private tutor, self-study">
+            </div>
+          </div>
+          
+          <!-- If NO: reasons -->
+          <div id="currentNoContainer" class="conditional-box" style="display: none;">
+            <label>Reason for not studying currently:</label>
+            <div class="checkbox-group">
+              <label><input type="checkbox" name="no_study_reason_lack_time" value="Lack of time"> Lack of time</label>
+              <label><input type="checkbox" name="no_study_reason_no_teacher" value="No teacher available"> No teacher available</label>
+            </div>
+            <div class="field-group" style="margin-top: 0.8rem;">
+              <label>Other reason:</label>
+              <input type="text" name="no_study_reason_other" placeholder="e.g., not motivated, health issues">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 5: OPINIONS & SUGGESTIONS -->
+      <div class="form-section">
+        <div class="section-title">💡 SECTION 5: OPINIONS & SUGGESTIONS</div>
+        <div class="field-group">
+          <label>Any thoughts, recommendations, or feedback for Islamic learning support?</label>
+          <textarea name="opinions_suggestions" rows="4" placeholder="Share your ideas, needed resources, or suggestions..."></textarea>
+        </div>
+        <button type="submit">📬 Submit Response</button>
+        <div class="footer-note">
+          Prepared by: Second-Year Health Student Representatives
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // Helper: toggle sections, disable irrelevant inputs so they are not submitted
+    // 1) Congregational prayers logic
+    const prayerYesRadio = document.querySelector('input[name="congregational_prayers"][value="Yes"]');
+    const prayerNoRadio = document.querySelector('input[name="congregational_prayers"][value="No"]');
+    const prayerYesDiv = document.getElementById('prayerYesContainer');
+    const prayerNoDiv = document.getElementById('prayerNoContainer');
+    const prayerFreqRadios = document.querySelectorAll('input[name="prayer_frequency"]');
+    const prayerNoReasonInput = document.querySelector('input[name="prayer_no_reason"]');
+
+    // 2) Previous Islamic Education
+    const prevYesRadio = document.querySelector('input[name="previous_islamic_edu"][value="Yes"]');
+    const prevNoRadio = document.querySelector('input[name="previous_islamic_edu"][value="No"]');
+    const prevYesDiv = document.getElementById('prevEduYesContainer');
+    const prevNoDiv = document.getElementById('prevEduNoContainer');
+    const prevEduCheckboxes = document.querySelectorAll('#prevEduLevels input[type="checkbox"]');
+    const prevNoReasonInput = document.querySelector('input[name="prev_edu_no_reason"]');
+
+    // 3) Current studying
+    const currYesRadio = document.querySelector('input[name="currently_studying"][value="Yes"]');
+    const currNoRadio = document.querySelector('input[name="currently_studying"][value="No"]');
+    const currYesDiv = document.getElementById('currentYesContainer');
+    const currNoDiv = document.getElementById('currentNoContainer');
+    const studyMethodChecks = document.querySelectorAll('input[name="study_methods[]"]');
+    const studyOtherText = document.querySelector('input[name="study_method_other"]');
+    const noStudyLackTime = document.querySelector('input[name="no_study_reason_lack_time"]');
+    const noStudyNoTeacher = document.querySelector('input[name="no_study_reason_no_teacher"]');
+    const noStudyOtherText = document.querySelector('input[name="no_study_reason_other"]');
+
+    function setDisabledState(elements, disabled) {
+      elements.forEach(el => { if (el) el.disabled = disabled; });
+    }
+
+    // reset prayer section
+    function resetPrayerFields() {
+      // clear radio selection for frequency
+      prayerFreqRadios.forEach(radio => radio.checked = false);
+      if (prayerNoReasonInput) prayerNoReasonInput.value = '';
+    }
+
+    function updatePrayerVisibility() {
+      const isYes = prayerYesRadio && prayerYesRadio.checked;
+      const isNo = prayerNoRadio && prayerNoRadio.checked;
+      
+      if (isYes) {
+        prayerYesDiv.style.display = 'block';
+        prayerNoDiv.style.display = 'none';
+        setDisabledState(prayerFreqRadios, false);
+        if (prayerNoReasonInput) prayerNoReasonInput.disabled = true;
+        resetPrayerFields(); // only reset reason part, keep freq if user wants but we don't clear freq values on each toggle? But we need to avoid leftover reason
+        if (prayerNoReasonInput) prayerNoReasonInput.value = ''; 
+      } else if (isNo) {
+        prayerYesDiv.style.display = 'none';
+        prayerNoDiv.style.display = 'block';
+        setDisabledState(prayerFreqRadios, true);
+        if (prayerNoReasonInput) prayerNoReasonInput.disabled = false;
+        // clear frequency selections
+        prayerFreqRadios.forEach(radio => radio.checked = false);
+      } else {
+        prayerYesDiv.style.display = 'none';
+        prayerNoDiv.style.display = 'none';
+        setDisabledState(prayerFreqRadios, true);
+        if (prayerNoReasonInput) prayerNoReasonInput.disabled = true;
+      }
+    }
+
+    // Previous Education handlers
+    function resetPrevEduFields() {
+      prevEduCheckboxes.forEach(cb => cb.checked = false);
+      if (prevNoReasonInput) prevNoReasonInput.value = '';
+    }
+
+    function updatePrevEducationVisibility() {
+      const isYes = prevYesRadio && prevYesRadio.checked;
+      const isNo = prevNoRadio && prevNoRadio.checked;
+      if (isYes) {
+        prevYesDiv.style.display = 'block';
+        prevNoDiv.style.display = 'none';
+        setDisabledState(prevEduCheckboxes, false);
+        if (prevNoReasonInput) prevNoReasonInput.disabled = true;
+        if (prevNoReasonInput) prevNoReasonInput.value = '';
+      } else if (isNo) {
+        prevYesDiv.style.display = 'none';
+        prevNoDiv.style.display = 'block';
+        setDisabledState(prevEduCheckboxes, true);
+        if (prevNoReasonInput) prevNoReasonInput.disabled = false;
+        // uncheck checkboxes
+        prevEduCheckboxes.forEach(cb => cb.checked = false);
+      } else {
+        prevYesDiv.style.display = 'none';
+        prevNoDiv.style.display = 'none';
+        setDisabledState(prevEduCheckboxes, true);
+        if (prevNoReasonInput) prevNoReasonInput.disabled = true;
+      }
+    }
+
+    // Current studying logic
+    function resetCurrentStudyFields() {
+      studyMethodChecks.forEach(cb => cb.checked = false);
+      if (studyOtherText) studyOtherText.value = '';
+      if (noStudyLackTime) noStudyLackTime.checked = false;
+      if (noStudyNoTeacher) noStudyNoTeacher.checked = false;
+      if (noStudyOtherText) noStudyOtherText.value = '';
+    }
+
+    function updateCurrentVisibility() {
+      const isYes = currYesRadio && currYesRadio.checked;
+      const isNo = currNoRadio && currNoRadio.checked;
+      if (isYes) {
+        currYesDiv.style.display = 'block';
+        currNoDiv.style.display = 'none';
+        // enable yes-fields, disable no-fields
+        setDisabledState(studyMethodChecks, false);
+        if (studyOtherText) studyOtherText.disabled = false;
+        if (noStudyLackTime) noStudyLackTime.disabled = true;
+        if (noStudyNoTeacher) noStudyNoTeacher.disabled = true;
+        if (noStudyOtherText) noStudyOtherText.disabled = true;
+        // clear no-reason fields
+        if (noStudyLackTime) noStudyLackTime.checked = false;
+        if (noStudyNoTeacher) noStudyNoTeacher.checked = false;
+        if (noStudyOtherText) noStudyOtherText.value = '';
+      } else if (isNo) {
+        currYesDiv.style.display = 'none';
+        currNoDiv.style.display = 'block';
+        setDisabledState(studyMethodChecks, true);
+        if (studyOtherText) studyOtherText.disabled = true;
+        if (noStudyLackTime) noStudyLackTime.disabled = false;
+        if (noStudyNoTeacher) noStudyNoTeacher.disabled = false;
+        if (noStudyOtherText) noStudyOtherText.disabled = false;
+        // clear yes-fields values
+        studyMethodChecks.forEach(cb => cb.checked = false);
+        if (studyOtherText) studyOtherText.value = '';
+      } else {
+        currYesDiv.style.display = 'none';
+        currNoDiv.style.display = 'none';
+        setDisabledState(studyMethodChecks, true);
+        if (studyOtherText) studyOtherText.disabled = true;
+        if (noStudyLackTime) noStudyLackTime.disabled = true;
+        if (noStudyNoTeacher) noStudyNoTeacher.disabled = true;
+        if (noStudyOtherText) noStudyOtherText.disabled = true;
+      }
+    }
+
+    // attach event listeners
+    if (prayerYesRadio && prayerNoRadio) {
+      prayerYesRadio.addEventListener('change', updatePrayerVisibility);
+      prayerNoRadio.addEventListener('change', updatePrayerVisibility);
+    }
+    if (prevYesRadio && prevNoRadio) {
+      prevYesRadio.addEventListener('change', updatePrevEducationVisibility);
+      prevNoRadio.addEventListener('change', updatePrevEducationVisibility);
+    }
+    if (currYesRadio && currNoRadio) {
+      currYesRadio.addEventListener('change', updateCurrentVisibility);
+      currNoRadio.addEventListener('change', updateCurrentVisibility);
+    }
+
+    // Initialize states (all hidden, no pre-selected radio)
+    updatePrayerVisibility();
+    updatePrevEducationVisibility();
+    updateCurrentVisibility();
+    
+    // Also ensure that on page load, if any field is accidentally pre-filled, disable accordingly
+    // Additional: disable by default any fields that should be hidden at start
+    // For safety: set disabled state for initial hidden containers
+    setDisabledState(prayerFreqRadios, true);
+    if (prayerNoReasonInput) prayerNoReasonInput.disabled = true;
+    setDisabledState(prevEduCheckboxes, true);
+    if (prevNoReasonInput) prevNoReasonInput.disabled = true;
+    setDisabledState(studyMethodChecks, true);
+    if (studyOtherText) studyOtherText.disabled = true;
+    if (noStudyLackTime) noStudyLackTime.disabled = true;
+    if (noStudyNoTeacher) noStudyNoTeacher.disabled = true;
+    if (noStudyOtherText) noStudyOtherText.disabled = true;
+    
+    // fix: if no radio selected, they remain disabled, that's fine.
+    // when form submits, disabled fields are not sent — perfect.
+    // Also we want to ensure that when user selects "Yes" for previous edu, the checkboxes are enabled.
+    // dynamic updates already handle disabling/enabling, but initial call sets the correct state.
+    // In case of any prefilled radio (unlikely) we run updates again.
+    window.addEventListener('DOMContentLoaded', () => {
+      updatePrayerVisibility();
+      updatePrevEducationVisibility();
+      updateCurrentVisibility();
+    });
+    
+    // Small improvement: if user selects a checkbox in previous edu "yes" area, they should be submitted
+    // because they become enabled. Good.
+    // For Q2 'other method' and other reasons — they are plain text fields and handled.
+    // Also ensure that the study_methods[] checkboxes and study_method_other are only sent if enabled (YES branch).
+    // Exactly.
+  })();
+</script>
+</body>
+</html>
+```
